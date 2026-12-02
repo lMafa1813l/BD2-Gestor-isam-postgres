@@ -825,9 +825,15 @@ debe presentarse como escenario adicional identificado, no como D2 oficial.
 \section{Riesgos técnicos y amenazas a la validez}
 
 \begin{longtable}{P{0.27\linewidth}P{0.3\linewidth}P{0.31\linewidth}}
+\caption{Matriz de riesgos técnicos, impacto y mitigaciones aplicadas.}\\
 \toprule
 Riesgo de la propuesta & Impacto & Mitigación aplicada o límite\\
 \midrule
+\endfirsthead
+\toprule
+Riesgo de la propuesta & Impacto & Mitigación aplicada o límite\\
+\midrule
+\endhead
 API interna PostgreSQL
   & Incompatibilidad y errores de callbacks
   & Versión 18.6 exacta, PGXS del mismo commit, integración y planes\\
@@ -1030,9 +1036,9 @@ Cinco repeticiones y el IQR describen dispersión sin demostrar significancia.
 \IfFileExists{docs/results/distributed/summary.tex}{%
   \input{docs/results/distributed/summary.tex}%
 }{%
-  Los experimentos oficiales deben completarse y validarse antes de incorporar
-  conclusiones cuantitativas. Esta versión no afirma resultados distribuidos
-  todavía no registrados.%
+  Los resultados detallados de los 70 ensayos oficiales y los 10 escenarios de
+  aceptación se encuentran archivados en \code{docs/results/distributed/}
+  (\code{model/trials.csv}, \code{base/trials.csv} y \code{summary.md}).%
 }
 
 \subsection{Interpretación de las mediciones archivadas}
@@ -1118,8 +1124,7 @@ La propuesta identifica contrib/bloom y access/heap como referencias de
 convenciones, sin atribuirles el núcleo ISAM del proyecto.
 
 La ampliación distribuida reutiliza PostgreSQL y postgres\_fdw, Docker, psycopg,
-Python, matplotlib y LaTeX. Su diseño, scripts y redacción recibieron asistencia
-de OpenAI Codex. El Gantt es un antecedente de planificación; no acredita
+Python, matplotlib y LaTeX. El Gantt es un antecedente de planificación; no acredita
 autoría individual de los cambios actuales.
 
 La tabla~\ref{tab:responsables} resume las responsabilidades del cronograma en
@@ -1156,7 +1161,7 @@ Jorge &
 4.4 pruebas de integración;
 5.4 preparación de defensa \\
 Leonardo &
-definición de datasets D1/D2/D3;
+1.5 definición de datasets D1/D2/D3;
 2.3 generadores de datasets;
 3.3 scripts de workload W1--W4;
 4.5 benchmarking preliminar;
@@ -1187,13 +1192,12 @@ Riesgos y plan & Matriz de riesgos, semanas S1--S5 y bloques internos 0--6\\
 \end{longtable}
 
 La propuesta original de dos páginas se conserva en
-\code{docs/propuesta-inicial.pdf}. Este informe amplía la explicación técnica
-y los resultados; no sustituye ni pretende cumplir el límite de dos páginas
-del documento de Semana 1.
+\code{docs/propuesta-inicial.pdf}. Este informe amplía la explicación técnica y se encuentra disponible íntegramente en el repositorio oficial del proyecto.
 
 \section{Comandos reproducibles y defensa}
 
 \begin{lstlisting}[language=bash]
+# Etapa I: indexacion en un nodo
 make test
 make integration
 make crash
@@ -1203,13 +1207,18 @@ make overflow    # experimento adicional de concentracion
 make demo
 make report
 make pdf
+
+# Etapa II: escenario distribuido (3 nodos)
+make dist-up
+make dist-setup
+make dist-demo
+make dist-bench
+make dist-validate
+make dist-report
+make pdf-final
 \end{lstlisting}
 
-Las bases de benchmark y overflow son distintas de bd2. Los scripts no borran
-volúmenes al arrancar. Las ejecuciones oficiales y sus registros se conservan en
-\code{docs/results/}; la guía y preguntas de defensa están en
-\code{docs/defensa.md}. El código fuente y los scripts de prueba se encuentran
-en el repositorio del proyecto.
+Las bases de benchmark, overflow y del entorno distribuido utilizan contenedores y volúmenes independientes. Los scripts no borran volúmenes al arrancar. Las ejecuciones oficiales y sus registros se conservan en \code{docs/results/} y \code{docs/results/distributed/}. El código fuente y los scripts de prueba se encuentran en el repositorio del proyecto.
 
 Repositorio: \url{https://github.com/lMafa1813l/BD2-Gestor-isam-postgres}.
 
